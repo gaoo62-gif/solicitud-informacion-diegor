@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solicitud de Documentación - Marín Ortega Consultores Jurídicos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Cormorant+Garamond:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Cormorant+Garamond:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --navy: #1a2744;
+            --navy-light: #2a3f6a;
+            --gold: #c9a84c;
+            --gold-light: #e0c97a;
+            --cream: #faf8f2;
+            --gray: #6b7280;
+            --light-gray: #f1f3f5;
+            --text: #2d3748;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', 'Futura', sans-serif;
+            color: var(--text);
+            line-height: 1.7;
+            background: #ffffff;
+        }
+
+        /* HEADER */
+        .header {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+            padding: 50px 60px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
+        }
+
+        .header-content {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .logo-section {
+            text-align: center;
+        }
+
+        .logo-section h1 {
+            font-family: 'Cormorant Garamond', 'Georgia', serif;
+            font-weight: 400;
+            font-size: 38px;
+            color: #ffffff;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            line-height: 1.05;
+        }
+
+        .logo-section h1 span {
+            display: block;
+            font-weight: 400;
+            font-size: 36px;
+            letter-spacing: 8px;
+        }
+
+        .logo-section .tagline {
+            font-family: 'Montserrat', 'Futura', sans-serif;
+            font-size: 9px;
+            color: rgba(255,255,255,0.85);
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            margin-top: 8px;
+            font-weight: 500;
+        }
+
+        .header-info {
+            text-align: right;
+            color: rgba(255,255,255,0.85);
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .header-info a {
+            color: var(--gold-light);
+            text-decoration: none;
+        }
+
+        /* MAIN CONTAINER */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 60px;
+        }
+
+        /* DATE & ADDRESSEE */
+        .meta-section {
+            padding: 40px 0 10px;
+        }
+
+        .date {
+            font-size: 13px;
+            color: var(--gray);
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+
+        .addressee {
+            margin-top: 25px;
+        }
+
+        .addressee p {
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .addressee .name {
+            font-weight: 700;
+            color: var(--navy);
+            font-size: 15px;
+        }
+
+        /* SUBJECT LINE */
+        .subject {
+            margin: 30px 0;
+            padding: 18px 25px;
+            background: var(--cream);
+            border-left: 4px solid var(--gold);
+            border-radius: 0 6px 6px 0;
+        }
+
+        .subject p {
+            font-size: 13px;
+            color: var(--navy);
+        }
+
+        .subject strong {
+            font-weight: 700;
+        }
+
+        /* TEXT */
+        .greeting {
+            font-size: 14px;
+            margin-bottom: 20px;
+            color: var(--text);
+        }
+
+        .body-text {
+            font-size: 14px;
+            margin-bottom: 18px;
+            text-align: justify;
+        }
+
+        /* DOCUMENT LIST */
+        .doc-list-section {
+            margin: 30px 0;
+            padding: 30px 35px;
+            background: var(--cream);
+            border-radius: 8px;
+            border: 1px solid #e8e4da;
+        }
+
+        .doc-list-title {
+            font-family: 'Montserrat', 'Futura', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--navy);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--gold-light);
+        }
+
+        .doc-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 14px;
+            font-size: 14px;
+        }
+
+        .doc-number {
+            background: var(--navy);
+            color: #fff;
+            min-width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 700;
+            margin-right: 14px;
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+
+        .doc-text {
+            flex: 1;
+        }
+
+        .doc-text strong {
+            color: var(--navy);
+        }
+
+        .doc-note {
+            margin-top: 20px;
+            padding: 16px 20px;
+            background: #ffffff;
+            border-left: 3px solid var(--gold);
+            border-radius: 0 6px 6px 0;
+            font-size: 13px;
+            color: var(--gray);
+            font-style: italic;
+        }
+
+        /* DIVIDER */
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+            margin: 35px 0;
+        }
+
+        /* SIGNATURES */
+        .signature-section {
+            margin: 50px 0 40px;
+        }
+
+        .signature-block {
+            display: flex;
+            justify-content: space-around;
+            gap: 60px;
+        }
+
+        .signer {
+            text-align: center;
+            flex: 1;
+        }
+
+        .signer .line {
+            width: 200px;
+            height: 1px;
+            background: var(--navy);
+            margin: 0 auto 10px;
+        }
+
+        .signer-name {
+            font-weight: 700;
+            color: var(--navy);
+            font-size: 14px;
+        }
+
+        .signer-role {
+            font-size: 12px;
+            color: var(--gray);
+            margin-top: 2px;
+        }
+
+        /* FOOTER */
+        .footer {
+            background: var(--navy);
+            padding: 20px 60px;
+            margin-top: 30px;
+        }
+
+        .footer-content {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: rgba(255,255,255,0.6);
+            font-size: 12px;
+        }
+
+        .footer-content a {
+            color: var(--gold-light);
+            text-decoration: none;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .header {
+                padding: 30px 20px 25px;
+            }
+            .header-content {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                gap: 20px;
+            }
+            .header-info {
+                text-align: center;
+            }
+            .container {
+                padding: 0 20px;
+            }
+            .doc-list-section {
+                padding: 20px;
+            }
+            .signature-block {
+                flex-direction: column;
+                gap: 30px;
+            }
+            .footer {
+                padding: 20px;
+            }
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 8px;
+            }
+            .logo-section h1 {
+                font-size: 30px;
+            }
+            .logo-section h1 span {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <div class="header">
+        <div class="header-content">
+            <div class="logo-section">
+                <h1>MARÍN <span>ORTEGA</span></h1>
+                <p class="tagline">Consultores Jurídicos</p>
+            </div>
+            <div class="header-info">
+                <p>Calle 98 #22-64, Oficina 512</p>
+                <p>Bogotá D.C., Colombia</p>
+                <p><a href="https://marinortega.com">marinortega.com</a></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <!-- DATE & ADDRESSEE -->
+        <div class="meta-section">
+            <p class="date">Bogotá D.C., 16 de marzo de 2026</p>
+
+            <div class="addressee">
+                <p>Señor</p>
+                <p class="name">Diego Romero</p>
+                <p>Ciudad.</p>
+            </div>
+        </div>
+
+        <!-- SUBJECT -->
+        <div class="subject">
+            <p><strong>Asunto:</strong> Solicitud de documentación e información — Proyecto inmobiliario y estructura fiduciaria con Fiduciaria Central.</p>
+        </div>
+
+        <!-- GREETING -->
+        <p class="greeting">Estimado Diego:</p>
+
+        <!-- BODY -->
+        <p class="body-text">
+            En atención a la reunión sostenida con los socios de nuestra Firma en relación con su participación en el proyecto inmobiliario desarrollado a través de un contrato de fiducia mercantil con Fiduciaria Central, y con el propósito de avanzar en el análisis jurídico necesario para estructurar la protección de sus derechos e intereses patrimoniales frente al mencionado negocio, nos permitimos solicitarle la documentación e información que se detalla a continuación.
+        </p>
+
+        <p class="body-text">
+            Le pedimos que nos haga llegar toda la documentación que tenga en su poder o a la que pueda acceder en relación con el proyecto, la estructura fiduciaria, las sociedades involucradas y los acuerdos entre las partes. A título orientativo, y sin que este listado sea taxativo, los documentos e información que resultarían relevantes para nuestro análisis son los siguientes:
+        </p>
+
+        <!-- DOCUMENT LIST -->
+        <div class="doc-list-section">
+            <div class="doc-list-title">Documentación Solicitada</div>
+
+            <div class="doc-item">
+                <div class="doc-number">1</div>
+                <div class="doc-text"><strong>Contrato de fiducia mercantil</strong> celebrado con Fiduciaria Central, incluyendo cualquier otrosí, modificación o adición que se haya suscrito con posterioridad.</div>
+            </div>
+
+            <div class="doc-item">
+                <div class="doc-number">2</div>
+                <div class="doc-text"><strong>Documento de cesión de derechos fiduciarios</strong> mediante el cual usted transfirió su participación a DYKTIO S.A.S., así como cualquier carta, comunicación o soporte relacionado con dicha operación.</div>
+            </div>
+
+            <div class="doc-item">
+                <div class="doc-number">3</div>
+                <div class="doc-text"><strong>Acuerdo o contrato de inversión</strong> suscrito con los inversionistas extranjeros, o cualquier documento que regule la relación entre los fideicomitentes del proyecto, sus derechos, obligaciones y restricciones.</div>
+            </div>
+
+            <div class="doc-item">
+                <div class="doc-number">4</div>
+                <div class="doc-text"><strong>Certificados de existencia y representación legal</strong> de las sociedades involucradas en la estructura del fideicomiso, particularmente de DYKTIO S.A.S. y de su propia sociedad (si cuenta con una constituida).</div>
+            </div>
+
+            <div class="doc-item">
+                <div class="doc-number">5</div>
+                <div class="doc-text"><strong>Estatutos sociales</strong> de las sociedades mencionadas, o cualquier reforma estatutaria que resulte pertinente.</div>
+            </div>
+
+            <div class="doc-item">
+                <div class="doc-number">6</div>
+                <div class="doc-text"><strong>Comunicaciones con Fiduciaria Central</strong> relacionadas con la estructura del fideicomiso, la composición de los fideicomitentes, autorizaciones de cesión, o cualquier instrucción o requerimiento emitido por la fiduciaria.</div>
+            </div>
+
+            <div class="doc-item">
+                <div class="doc-number">7</div>
+                <div class="doc-text"><strong>Documentación del proyecto inmobiliario</strong> que permita conocer el estado actual de la obra, las unidades, el crédito constructor, y la situación de liberación de las unidades frente a la entidad financiera.</div>
+            </div>
+
+            <div class="doc-item">
+                <div class="doc-number">8</div>
+                <div class="doc-text"><strong>Acuerdos, actas, correos electrónicos o mensajes</strong> que den cuenta de los términos de la relación entre usted y su socio, las participaciones originales de cada parte, y cualquier entendimiento sobre la restitución de derechos fiduciarios.</div>
+            </div>
+
+            <div class="doc-item">
+                <div class="doc-number">9</div>
+                <div class="doc-text"><strong>Documentación relativa al proyecto Cubo</strong> u otros proyectos desarrollados conjuntamente que se encuentren en proceso de liquidación o que involucren activos compartidos a través de estructuras fiduciarias o societarias.</div>
+            </div>
+
+            <div class="doc-item">
+                <div class="doc-number">10</div>
+                <div class="doc-text"><strong>Cualquier otro documento, soporte o registro</strong> que usted considere relevante para que nuestra Firma comprenda la totalidad de la operación, la historia del negocio y los intereses que deben ser protegidos.</div>
+            </div>
+
+            <div class="doc-note">
+                Somos conscientes de que, dada la naturaleza de la relación entre las partes, es posible que determinados acuerdos o entendimientos hayan sido celebrados de forma verbal y que no exista documentación formal que los respalde. En ese caso, le solicitamos que nos lo indique, y programaremos una sesión de trabajo para reconstruir conjuntamente los antecedentes y acuerdos que no consten por escrito, de manera que podamos incorporarlos adecuadamente en nuestro análisis.
+            </div>
+        </div>
+
+        <p class="body-text">
+            Una vez recibida y analizada la documentación e información anterior, estaremos en capacidad de emitir nuestro concepto jurídico sobre la estructura actual del negocio y los riesgos identificados, y de remitirle nuestra propuesta formal de servicios profesionales para la protección de sus derechos e intereses patrimoniales en el proyecto.
+        </p>
+
+        <p class="body-text">
+            Le agradecemos su colaboración y diligencia en el envío de la información solicitada. Quedamos atentos a cualquier inquietud o aclaración que pueda requerir al respecto.
+        </p>
+
+        <div class="divider"></div>
+
+        <p class="greeting">Muy atentamente,</p>
+        <p class="greeting" style="margin-top: 8px; font-weight: 700; color: var(--navy);">Marín Ortega Consultores Jurídicos S.A.S.</p>
+
+        <!-- SIGNATURES -->
+        <div class="signature-section">
+            <div class="signature-block">
+                <div class="signer">
+                    <div class="line"></div>
+                    <p class="signer-name">Nicolás Marín Muñoz</p>
+                    <p class="signer-role">Socio Director</p>
+                </div>
+                <div class="signer">
+                    <div class="line"></div>
+                    <p class="signer-name">Germán Andrés Ortega Ochoa</p>
+                    <p class="signer-role">Socio Director</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        <div class="footer-content">
+            <span>Calle 98 #22-64, Oficina 512 — Bogotá D.C.</span>
+            <a href="https://marinortega.com">marinortega.com</a>
+        </div>
+    </div>
+
+</body>
+</html>
